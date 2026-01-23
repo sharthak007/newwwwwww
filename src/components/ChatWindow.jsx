@@ -17,7 +17,7 @@ export default function ChatWindow({ chat, started, sidebarOpen, onToggleSidebar
     setInput('');
   };
 
-  const headingTitle = started ? 'DROP YOUR CODING QUESTIONS BELOW' : 'WELCOME TO INTERACT';
+  const headingTitle = started ? 'DROP YOUR  QUESTIONS BELOW' : 'WELCOME TO INTERACT';
   const headingSubtitle = started
     ? 'Ask about bugs, code design, or just chat about your project. I’ll respond like a friendly senior dev.'
     : 'Click Start to open the desktop and begin interacting. Sign in on the left if you want to save chats.';
@@ -80,7 +80,13 @@ export default function ChatWindow({ chat, started, sidebarOpen, onToggleSidebar
                       <div className="bubble-meta">
                         <span className="bubble-author">{m.role === 'user' ? 'You' : 'Interact'}</span>
                       </div>
-                      <div className="bubble-text">{m.text}</div>
+                              <div className="bubble-text">
+                                {m.image ? (
+                                  <img src={m.image} alt="shared" className="chat-image" />
+                                ) : (
+                                  m.text
+                                )}
+                              </div>
                     </div>
                   </div>
                 ))}
