@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import ChatSidebar from './components/ChatSidebar.jsx';
 import ChatWindow from './components/ChatWindow.jsx';
 import Taskbar from './components/Taskbar.jsx';
-import Footer from './components/Footer.jsx';
 import FloatingChat from './components/FloatingChat.jsx';
 import { clearSession, getCurrentUser, logIn, signUp } from './utils/auth.js';
 
@@ -270,18 +269,6 @@ export default function App() {
         </div>
 
         <Taskbar started={started} onStart={handleStart} onOpenFloatingChat={handleOpenFloatingChat} />
-        <Footer />
-
-        {/* Floating Chats */}
-        {floatingChats.map((chat) => (
-          <FloatingChat
-            key={chat.id}
-            id={chat.id}
-            initialX={chat.x}
-            initialY={chat.y}
-            onClose={handleCloseFloatingChat}
-          />
-        ))}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 function formatIST() {
   return new Date().toLocaleTimeString('en-IN', {
@@ -9,9 +9,10 @@ function formatIST() {
   });
 }
 
-export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingChat }) {
+export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingChat, onSpeakerClick }) {
   const [clock, setClock] = useState(formatIST());
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -20,7 +21,35 @@ export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingCha
     return () => clearInterval(id);
   }, []);
 
-  const dropdownItems = ['hey', 'heyy', 'heyyy', 'heyyyy'];
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    if (dropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [dropdownOpen]);
+
+  const dropdownItems = [
+    { id: 'new-chat', label: 'New Chat', icon: '📝' },
+    { id: 'open-chat', label: 'Open Chat', icon: '📂' },
+    { id: 'settings', label: 'Settings', icon: '⚙️' },
+    { id: 'help', label: 'Help', icon: '❓' },
+    { id: 'about', label: 'About', icon: 'ℹ️' },
+    { id: 'preferences', label: 'Preferences', icon: '🔧' },
+    { id: 'history', label: 'History', icon: '📜' },
+    { id: 'export', label: 'Export', icon: '💾' },
+    { id: 'import', label: 'Import', icon: '📥' },
+    { id: 'clear', label: 'Clear Data', icon: '🗑️' }
+  ];
 
   return (
     <div className="taskbar">
@@ -29,7 +58,7 @@ export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingCha
         <span className="start-text">Start</span>
       </button>
       {started ? (
-        <div className="taskbar-app-dropdown" onMouseLeave={() => setDropdownOpen(false)}>
+        <div className="taskbar-app-dropdown" ref={dropdownRef}>
           <button 
             className="taskbar-app"
             onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -41,8 +70,16 @@ export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingCha
           {dropdownOpen && (
             <div className="taskbar-app-menu">
               {dropdownItems.map((item) => (
-                <div key={item} className="taskbar-app-menu-item">
-                  {item}
+                <div 
+                  key={item.id} 
+                  className="taskbar-app-menu-item"
+                  onClick={() => {
+                    setDropdownOpen(false);
+                    // Handle item click actions here if needed
+                  }}
+                >
+                  <span>{item.icon}</span>
+                  <span>{item.label}</span>
                 </div>
               ))}
             </div>
@@ -57,19 +94,19 @@ export default function Taskbar({ started, onStart, onNewChat, onOpenFloatingCha
         </div>
       )}
       <div className="taskbar-spacer" />
+      <a href="https://interactdevelopments.me" target="_blank" rel="noopener noreferrer" className="taskbar-center-text">
+        Interact Developments Inc.
+      </a>
+      <div className="taskbar-spacer" />
       <div className="taskbar-tray">
-        {/* Interact "I" Button */}
-        <a
-          href="https://interactdevelopments.me"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="interact-info-button"
-          title="Interact"
-          aria-label="Interact"
+        <button 
+          className="tray-icon-button"
+          onClick={() => onSpeakerClick && onSpeakerClick()}
+          title="Speaker"
+          aria-label="Speaker"
         >
-          I
-        </a>
-        <span className="tray-icon">🔊</span>
+          🔊
+        </button>
         <span className="tray-icon">💻</span>
         <div className="tray-clock-wrap">
           {started && (

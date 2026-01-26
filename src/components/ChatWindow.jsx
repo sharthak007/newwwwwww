@@ -52,7 +52,7 @@ export default function ChatWindow({ chat, started, sidebarOpen, onToggleSidebar
           <span>Edit</span>
           <span>View</span>
           <span>Actions</span>
-          <span>Help</span>
+          <a href="https://forms.gle/support" target="_blank" rel="noopener noreferrer" className="menu-bar-link">Help</a>
         </div>
 
         <div className="chat-content-layout">
